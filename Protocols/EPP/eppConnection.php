@@ -654,7 +654,7 @@ class eppConnection {
      * @param string $content
      * @return integer
      */
-    private function readInteger($content) {
+    protected function readInteger($content) {
         $int = unpack('N', substr($content, 0, 4));
         return $int[1];
     }
@@ -665,7 +665,7 @@ class eppConnection {
      * @param string $content Your XML
      * @return string String to write
      */
-    private function addInteger($content) {
+    protected function addInteger($content) {
         $int = pack('N', intval(strlen($content) + 4));
         return $int . $content;
     }
