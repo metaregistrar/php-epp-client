@@ -116,21 +116,24 @@ class eppUpdateDomainRequest extends eppDomainRequest {
      * @param \domElement $element
      * @param string|eppStatus $status
      */
-    protected function addDomainStatus($element, $status) {
-        $stat = $this->createElement('domain:status');
+	protected function addDomainStatus($element, $status): void {
+		if ($status instanceof eppStatus) {
+			if ($status->getMessage()) {
+				$stat = $this->createElement('domain:status',$status->getMessage());
+			} else {
+				$stat = $this->createElement('domain:status');
+			}
+			$stat->setAttribute('s', $status->getStatusname());
+			if (!is_null($status->getLanguage())) {
+				$stat->setAttribute('lang', $status->getLanguage());
+			}
 
-        if ($status instanceof eppStatus) {
-            $stat = $this->createElement('domain:status',$status->getMessage());
-            $stat->setAttribute('s', $status->getStatusname());
-            if (!is_null($status->getLanguage())) {
-                $stat->setAttribute('lang', $status->getLanguage());
-            }
-
-        } else {
-            $stat->setAttribute('s', $status);
-        }
-        $element->appendChild($stat);
-    }
+		} else {
+			$stat = $this->createElement('domain:status');
+			$stat->setAttribute('s', $status);
+		}
+		$element->appendChild($stat);
+	}
 
 
     /**
